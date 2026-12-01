@@ -1,317 +1,277 @@
+import { env } from "../config/env.js";
 import { User } from "../models/userSchema.js";
 import { Product } from "../models/productSchema.js";
 import { Category } from "../models/categorySchema.js";
 import { Order } from "../models/orderSchema.js";
-import { sendEmail } from "../utils/sendEmail.js";
+import { Review } from "../models/reviewSchema.js";
+import { Cart } from "../models/cartSchema.js";
+import { noticeEmail, sendEmailSafe } from "../utils/sendEmail.js";
+import { badRequest, conflict, notFound } from "../utils/AppError.js";
+import { removeImages } from "../middlewares/upload.js";
+import { cancelOrder } from "../utils/orderService.js";
+import { buildProductQuery, paginate, withCategoryNames } from "../utils/productHelpers.js";
+
+const escapeRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const sameName = (name) => new RegExp(`^${escapeRegex(name)}$`, "i");
+
+/* ---------------- Users & approvals ---------------- */
+
 export async function getUsers(req, res) {
-  try {
-    const users = await User.find({
-      role: { $in: ["seller", "transporter", "user"] },
-    }).select("name email role createdAt");
-    res.json(users);
-  } catch (err) {
-    console.log("error getting users", err);
-    return res.json({ message: "error in fetching users" });
-  }
+  const users = await User.find({ role: { $ne: "admin" } })
+    .select("name email role approvalStatus createdAt")
+    .sort({ createdAt: -1 });
+  res.json({ users });
 }
+
 export async function getPendingRequests(req, res) {
-  try {
-    const users = await User.find({
-      role: { $in: ["seller", "transporter"] },
-      approvalStatus: "pending",
-    }).select("_id name email role createdAt");
-    res.json(users);
-  } catch (err) {
-    console.log("error fetching users", err);
-    return res.json({ message: "error fetching users" });
-  }
+  const users = await User.find({
+    role: { $in: ["seller", "transporter"] },
+    approvalStatus: "pending",
+    isVerified: true,
+  })
+    .select("name email role gstin vehicleNum createdAt")
+    .sort({ createdAt: 1 });
+  res.json({ users });
 }
+
+async function findApplicant(userId) {
+  const user = await User.findById(userId);
+  if (!user) throw notFound("User not found");
+  if (!["seller", "transporter"].includes(user.role)) throw badRequest("This user doesn't need approval");
+  return user;
+}
+
 export async function approveRequest(req, res) {
-  try {
-    const { userId } = req.params;
-    const user = await User.findById(userId);
-    if (!user) {
-      return res.status(404).json({ message: "user not found" });
-    }
-    if (user.role !== "seller" && user.role !== "transporter") {
-      return res
-        .status(400)
-        .json({ message: "user does not require approval" });
-    }
-    user.approvalStatus = "approved";
-    await user.save();
-    res.json({ message: "user approved" });
-  } catch (err) {
-    console.log("error approving user", err);
-    return res.json({ error: "error approving request" });
-  }
+  const user = await findApplicant(req.params.userId);
+  user.approvalStatus = "approved";
+  await user.save();
+  sendEmailSafe({
+    to: user.email,
+    subject: "Your Bazaaro account is approved 🎉",
+    html: noticeEmail(
+      "You're approved!",
+      `Hi ${user.name}, your ${user.role} account has been approved. You can now log in and get started.`,
+    ),
+  });
+  res.json({ message: "User approved" });
 }
+
 export async function rejectRequest(req, res) {
-  try {
-    const { userId } = req.params;
-    const user = await User.findById(userId);
-    if (!user) {
-      return res.status(404).json({ message: "user not found" });
-    }
-    if (user.role !== "seller" && user.role !== "transporter") {
-      return res
-        .status(400)
-        .json({ message: "user does not require rejection" });
-    }
-    await User.findByIdAndDelete(userId);
-
-    res.json({ message: "user rejected" });
-  } catch (err) {
-    console.log("failed to reject err", err);
-    return res.json({ message: "failed to reject user" });
-  }
-}
-export async function getAllProducts(req, res) {
-  try {
-    const { seller, category, subcategory, search,page = 1, limit = 10 } = req.query;
-    if(search){
-      
-    }
-    const filter = {};
-    if (seller) filter.seller = seller;
-    if (category) filter.category = category;
-    if (subcategory) filter.subcategory = subcategory;
-    const skip = (page - 1) * limit;
-    const total = await Product.countDocuments(filter);
-    const products = await Product.find(filter)
-      .populate("seller", "name role email createdAt")
-      .populate("categoryId")
-      .sort({ createdAt: -1 })
-      .skip(skip)
-      .limit(Number(limit));
-    const newObj = products.map((product) => {
-      const subcategory = product.categoryId.subcategories.id(
-        product.subcategoryId,
-      );
-      return {
-        ...product.toObject(),
-        category: product.categoryId.name,
-        subcategory: subcategory?.name,
-      };
-    });
-
-    res.json({
-      
-      products:newObj,
-      total,
-      page:Number(page),
-      pages:Math.ceil(total/limit)
-    });
-  } catch (err) {
-    console.log(err);
-    res.json({ message: "error fetching products" });
-  }
-}
-export async function getAdminInfo(req, res) {
-  try {
-    const totalUsers = await User.countDocuments();
-    const pendingRequests = await User.countDocuments({
-      approvalStatus: "pending",
-    });
-    const totalProducts = await Product.countDocuments();
-    const totalOrders = await Order.countDocuments();
-    res.status(200).json({
-      totalUsers,
-      pendingRequests,
-      totalProducts,
-      totalOrders,
-    });
-  } catch (err) {
-    console.log(err);
-    res.json({ message: "error fetching stats" });
-  }
-}
-export async function deleteProduct(req, res) {
-  try {
-    const { productId } = req.params;
-    const product = await Product.findById(productId);
-    if (!product) {
-      return res.json({ message: "product not found" });
-    }
-    await product.deleteOne();
-    res.status(200).json({ message: "product deleted" });
-  } catch (err) {
-    console.log(err);
-    res.json({ message: "error deleting product" });
-  }
-}
-export async function getSingleProduct(req, res) {
-  try {
-    const { productId } = req.params;
-    const product = await Product.findById(productId)
-      .populate("seller", "name email role createdAt")
-      .populate("categoryId");
-    if (!product) {
-      return res.json({ message: "product not found" });
-    }
-    const subcategory = product.categoryId.subcategories.id(
-      product.subcategoryId,
-    );
-
-    const newProduct = {
-      ...product.toObject(),
-      category: product.categoryId.name,
-      subcategory: subcategory.name,
-    };
-
-    return res.json({ newProduct });
-  } catch (err) {
-    console.log(err);
-    res.json({ message: "Error getting product" });
-  }
-}
-export async function addCategory(req, res) {
-  try {
-    const { name } = req.body;
-    const exists = await Category.findOne({ name });
-    const categories = await Category.find();
-    const duplicates = categories.find((category) => {
-      return category.name.toLowerCase() === name.toLowerCase();
-    });
-    if (duplicates) {
-      return res.status(404).json({ message: "Category already exists" });
-    }
-
-    if (exists) {
-      return res.status(400).json({ message: "Category already exists" });
-    }
-    const category = await Category.create({ name });
-    res.status(200).json({ message: "Category Created", category });
-  } catch (err) {
-    console.log(err);
-    res.status(400).json({ message: "Error adding Category" });
-  }
-}
-export async function addSubCategory(req, res) {
-  try {
-    const { categoryId } = req.params;
-
-    const { name } = req.body;
-    const category = await Category.findById(categoryId);
-    if (!category) {
-      return res.status(400).json({ message: "No such catgeory exists" });
-    }
-    const subcategories = category.subcategories;
-
-    const exists = subcategories.find((sub) => {
-      return sub.name.toLowerCase() === name.toLowerCase();
-    });
-    if (exists) {
-      return res.status(400).json({ message: "subcategory already exists" });
-    }
-    category.subcategories.push({ name });
-    await category.save();
-    res.status(200).json({ message: "subcategory added", category });
-  } catch (err) {
-    console.log(err);
-    res.json(400).json({ message: "Error adding subcategory" });
-  }
-}
-export async function getAllCategories(req, res) {
-  try {
-    const categories = await Category.find();
-    res.status(200).json({ categories });
-  } catch (err) {
-    console.log(err);
-    res.status(400).json({ message: "Error getting categories" });
-  }
+  const user = await findApplicant(req.params.userId);
+  await user.deleteOne();
+  sendEmailSafe({
+    to: user.email,
+    subject: "Update on your Bazaaro application",
+    html: noticeEmail(
+      "Application not approved",
+      `Hi ${user.name}, unfortunately your ${user.role} application was not approved.`,
+    ),
+  });
+  res.json({ message: "User rejected" });
 }
 
 export async function getUsersByRole(req, res) {
-  try {
-    const { type } = req.params;
-    const users = await User.find({
-      role: { $in: type },
-      approvalStatus: "approved",
-    }).select("name email role createdAt");
-    res.status(200).json({ users });
-  } catch (err) {
-    console.log(err);
-    res.status(500).json({ message: "Error fetching users by role" });
-  }
+  const { type } = req.params;
+  if (!["user", "seller", "transporter"].includes(type)) throw badRequest("Invalid role");
+  const users = await User.find({ role: type, approvalStatus: "approved" })
+    .select("name email role gstin vehicleNum createdAt")
+    .sort({ createdAt: -1 });
+  res.json({ users });
 }
+
 export async function deleteUser(req, res) {
-  try {
-    const { userId } = req.params;
-    const user = await User.findById(userId);
-    if (!user) {
-      return res.status(404).json({ message: "User not found" });
-    }
-    const email = user.email;
-    if (user.role === "seller") {
-      await Product.deleteMany({ seller: userId });
-    }
-    await User.findByIdAndDelete(userId);
-    console.log(email);
-    await sendEmail({
-      to: email,
-      subject: "Account Removed",
-      html: "<h2>Your MernMart Account has been removed by the admin",
-    });
-    res.status(200).json({ message: "User Deleted" });
-  } catch (err) {
-    console.log(err);
-    res.status(500).json({ message: "Error deleting user" });
+  const user = await User.findById(req.params.userId);
+  if (!user) throw notFound("User not found");
+  if (user.role === "admin") throw badRequest("Admins can't be deleted here");
+
+  if (user.role === "seller") {
+    const products = await Product.find({ seller: user._id }).select("images");
+    await Promise.all([
+      Product.deleteMany({ seller: user._id }),
+      Review.deleteMany({ product: { $in: products.map((p) => p._id) } }),
+    ]);
+    await removeImages(products.flatMap((p) => p.images));
   }
+  if (user.role === "user") await Cart.deleteOne({ user: user._id });
+  await user.deleteOne();
+
+  sendEmailSafe({
+    to: user.email,
+    subject: "Your Bazaaro account was removed",
+    html: noticeEmail("Account removed", "Your Bazaaro account has been removed by an administrator."),
+  });
+  res.json({ message: "User deleted" });
 }
-export async function getOrders(req, res) {
-  try {
-    const orders = await Order.find()
-      .populate("user", "name email")
-      .populate("orderItems.product", "name price");
-    res.json({ orders: orders });
-  } catch (err) {
-    console.log(err);
-    res.status(500).json({ message: "Error fetching orders" });
-  }
+
+/* ---------------- Products ---------------- */
+
+export async function getAllProducts(req, res) {
+  const q = req.validatedQuery;
+  const { filter, sort } = buildProductQuery(q);
+  const { docs, ...meta } = await paginate(Product, {
+    filter,
+    sort,
+    page: q.page,
+    limit: q.limit,
+    populate: [
+      { path: "seller", select: "name email" },
+      { path: "categoryId", select: "name subcategories" },
+    ],
+  });
+  res.json({ products: docs.map(withCategoryNames), ...meta });
 }
-export async function assignTransporter(req, res) {
-  try {
-    const { orderId, transporterId } = req.body;
-    const order = await Order.findById(orderId);
-    if (!order) {
-      return res.status(404).json({ message: "order not found" });
-    }
-    order.transporter = transporterId;
-    order.status = "Assigned";
-    await order.save();
-    res.json({ message: "Transporter Assigned" });
-  } catch (err) {
-    console.log(err);
-    res.status(500).json({ message: "Error assigning Transporter" });
-  }
+
+export async function getSingleProduct(req, res) {
+  const product = await Product.findById(req.params.productId)
+    .populate("seller", "name email role createdAt")
+    .populate("categoryId", "name subcategories");
+  if (!product) throw notFound("Product not found");
+  res.json({ product: withCategoryNames(product) });
 }
-export async function getTransporters(req, res) {
-  try {
-    const transporters = await User.find({
-      role: "transporter",
-      approvalStatus: "approved",
-    }).select("name email");
-    res.json({ transporters });
-  } catch (err) {
-    console.log(err);
-    res.status(500).json({ message: "error fetching transporters" });
-  }
+
+export async function deleteProduct(req, res) {
+  const product = await Product.findById(req.params.productId);
+  if (!product) throw notFound("Product not found");
+  await product.deleteOne();
+  await Review.deleteMany({ product: product._id });
+  await removeImages(product.images);
+  res.json({ message: "Product deleted" });
 }
+
+/* ---------------- Categories ---------------- */
+
+export async function getAllCategories(req, res) {
+  const categories = await Category.find().sort({ name: 1 });
+  res.json({ categories });
+}
+
+export async function addCategory(req, res) {
+  const { name } = req.body;
+  if (await Category.exists({ name: sameName(name) })) throw conflict("Category already exists");
+  const category = await Category.create({ name });
+  res.status(201).json({ message: "Category created", category });
+}
+
 export async function editCategory(req, res) {
-  try {
-    const { categoryId } = req.params;
-    const { name } = req.body;
-    const category = await Category.findByIdAndUpdate(
-      categoryId,
-      { name },
-      { new: true },
-    );
-    category.name = name;
-    await category.save();
-    res.json({ category });
-  } catch (err) {
-    console.log(err);
-    res.status(500).json({ message: "Error adding category" });
-  }
+  const { name } = req.body;
+  if (await Category.exists({ name: sameName(name), _id: { $ne: req.params.categoryId } }))
+    throw conflict("Another category already has that name");
+  const category = await Category.findByIdAndUpdate(req.params.categoryId, { name }, { new: true });
+  if (!category) throw notFound("Category not found");
+  res.json({ message: "Category updated", category });
+}
+
+export async function addSubCategory(req, res) {
+  const { name } = req.body;
+  const category = await Category.findById(req.params.categoryId);
+  if (!category) throw notFound("Category not found");
+  if (category.subcategories.some((s) => s.name.toLowerCase() === name.toLowerCase()))
+    throw conflict("Subcategory already exists");
+  category.subcategories.push({ name });
+  await category.save();
+  res.status(201).json({ message: "Subcategory added", category });
+}
+
+export async function deleteCategory(req, res) {
+  const { categoryId } = req.params;
+  if (await Product.exists({ categoryId }))
+    throw badRequest("Move or delete the products in this category first");
+  const category = await Category.findByIdAndDelete(categoryId);
+  if (!category) throw notFound("Category not found");
+  res.json({ message: "Category deleted" });
+}
+
+export async function deleteSubCategory(req, res) {
+  const { categoryId, subId } = req.params;
+  if (await Product.exists({ subcategoryId: subId }))
+    throw badRequest("Move or delete the products in this subcategory first");
+  const category = await Category.findById(categoryId);
+  if (!category?.subcategories.id(subId)) throw notFound("Subcategory not found");
+  category.subcategories.id(subId).deleteOne();
+  await category.save();
+  res.json({ message: "Subcategory deleted", category });
+}
+
+/* ---------------- Orders ---------------- */
+
+export async function getOrders(req, res) {
+  const filter = {};
+  if (req.query.status) filter.status = String(req.query.status);
+  const orders = await Order.find(filter)
+    .sort({ createdAt: -1 })
+    .populate("user", "name email")
+    .populate("transporter", "name vehicleNum")
+    .populate("orderItems.product", "name price images");
+  res.json({ orders });
+}
+
+export async function assignTransporter(req, res) {
+  const { orderId, transporterId } = req.body;
+  const [order, transporter] = await Promise.all([
+    Order.findById(orderId),
+    User.findOne({ _id: transporterId, role: "transporter", approvalStatus: "approved" }),
+  ]);
+  if (!order) throw notFound("Order not found");
+  if (!transporter) throw badRequest("Choose an approved transporter");
+  if (!["Placed", "Assigned"].includes(order.status))
+    throw badRequest(`Can't assign a transporter to a "${order.status}" order`);
+  order.transporter = transporter._id;
+  order.setStatus("Assigned", `Assigned to ${transporter.name}`);
+  await order.save();
+  res.json({ message: "Transporter assigned" });
+}
+
+export async function adminCancelOrder(req, res) {
+  const order = await Order.findById(req.params.orderId);
+  if (!order) throw notFound("Order not found");
+  await cancelOrder(order, "Cancelled by Bazaaro");
+  res.json({ message: "Order cancelled" });
+}
+
+export async function getTransporters(req, res) {
+  const transporters = await User.find({ role: "transporter", approvalStatus: "approved" }).select(
+    "name email vehicleNum",
+  );
+  res.json({ transporters });
+}
+
+/* ---------------- Dashboard ---------------- */
+
+export async function getAdminInfo(req, res) {
+  const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
+  const [totalUsers, pendingRequests, totalProducts, totalOrders, revenueAgg, byStatus, byDay, recentOrders] =
+    await Promise.all([
+      User.countDocuments({ role: { $ne: "admin" } }),
+      User.countDocuments({ approvalStatus: "pending", isVerified: true }),
+      Product.countDocuments(),
+      Order.countDocuments(),
+      Order.aggregate([
+        { $match: { status: { $ne: "Cancelled" } } },
+        { $group: { _id: null, total: { $sum: "$totalAmount" } } },
+      ]),
+      Order.aggregate([{ $group: { _id: "$status", count: { $sum: 1 } } }]),
+      Order.aggregate([
+        { $match: { createdAt: { $gte: since }, status: { $ne: "Cancelled" } } },
+        {
+          $group: {
+            _id: { $dateToString: { format: "%Y-%m-%d", date: "$createdAt", timezone: env.timezone } },
+            revenue: { $sum: "$totalAmount" },
+            orders: { $sum: 1 },
+          },
+        },
+        { $sort: { _id: 1 } },
+      ]),
+      Order.find().sort({ createdAt: -1 }).limit(6).populate("user", "name").select("totalAmount status createdAt user"),
+    ]);
+
+  res.json({
+    totalUsers,
+    pendingRequests,
+    totalProducts,
+    totalOrders,
+    totalRevenue: revenueAgg[0]?.total || 0,
+    ordersByStatus: Object.fromEntries(byStatus.map((s) => [s._id, s.count])),
+    revenueByDay: byDay.map((d) => ({ date: d._id, revenue: d.revenue, orders: d.orders })),
+    recentOrders,
+  });
 }

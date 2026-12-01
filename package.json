@@ -1,0 +1,14 @@
+{
+  "name": "bazaaro",
+  "private": true,
+  "description": "Bazaaro multi-vendor marketplace (React + Express + MongoDB)",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "build": "npm ci --include=dev --prefix client && npm run build --prefix client && npm ci --omit=dev --prefix server",
+    "start": "npm start --prefix server",
+    "seed": "npm run seed --prefix server",
+    "create-admin": "npm run create-admin --prefix server"
+  }
+}

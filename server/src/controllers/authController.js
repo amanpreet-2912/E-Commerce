@@ -1,250 +1,165 @@
-import { User } from "../models/userSchema.js";
-import bcrypt from "bcrypt";
+import crypto from "crypto";
 import jwt from "jsonwebtoken";
-import { sendEmail } from "../utils/sendEmail.js";
-function generateOtp() {
-  let otp = "";
-  for (let i = 0; i < 6; i++) {
-    otp += Math.floor(Math.random() * 10).toString();
-  }
-  return otp;
-}
-export async function registerUser(req, res) {
-  try {
-    const { name, email, password, role, gstin, vehicleNum } = req.body;
+import { User } from "../models/userSchema.js";
+import { env } from "../config/env.js";
+import { sendEmail, otpEmail } from "../utils/sendEmail.js";
+import { authCookieOptions, AUTH_COOKIE_MAX_AGE } from "../utils/cookies.js";
+import { badRequest, conflict, notFound, unauthorized } from "../utils/AppError.js";
 
-    const exists = await User.findOne({ email });
-    if (exists && exists.isVerified) {
-      return res
-        .status(409)
-        .json({ message: "Email already registered. Please Login" });
-    }
-    if (exists && !exists.isVerified) {
-      const otp = generateOtp();
-      exists.otp = otp;
-      exists.otpExpires = Date.now() + 10 * 60 * 1000;
-      await exists.save();
-      await sendEmail({
-        to: user.email,
-        subject: "Email Verification OTP",
-        html: `<h2>Your OTP is: ${otp}</h2>`,
-      });
-      return res.status(200).json({
-        message: "Email not Verified, Otp resent",
-        resumeVerification: true,
-      });
-    }
-    if (role === "seller") {
-      if (!gstin) {
-        return res
-          .status(400)
-          .json({ message: "GSTIN is required for sellers" });
-      }
-      const sellers = await User.findOne({ gstin });
-      if (sellers) {
-        return res
-          .status(400)
-          .json({ message: "Gstin is already registered." });
-      }
-    }
-    if (role === "transporter") {
-      if (!vehicleNum) {
-        return res
-          .status(400)
-          .json({ message: "Vehicle Number is required for Transporters" });
-      }
-      const vehicles = await User.findOne({ vehicleNum });
-      if (vehicles) {
-        return res
-          .status(400)
-          .json({ message: "Vehicle Number is already registered." });
-      }
-    }
-   
-    const otp = generateOtp();
-    let approved = "approved";
+const OTP_TTL = 10 * 60 * 1000;
+const generateOtp = () => crypto.randomInt(0, 1_000_000).toString().padStart(6, "0");
+const hashOtp = (otp) => crypto.createHash("sha256").update(otp).digest("hex");
+const otpMatches = (otp, hash) => {
+  if (!hash) return false;
+  const a = Buffer.from(hashOtp(otp));
+  const b = Buffer.from(hash);
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+};
 
-    if (role === "seller" || role === "transporter") {
-      approved = "pending";
-    }
-
-    const user = await User.create({
-      name,
-      email,
-      password,
-      gstin: role === "seller" ? gstin : undefined,
-      vehicleNum: role === "transporter" ? vehicleNum : undefined,
-      otp: otp,
-      otpExpires: Date.now() + 10 * 60 * 1000,
-      role: role,
-      approvalStatus: approved,
-    });
-    await sendEmail({
-      to: user.email,
-      subject: "Email Verification OTP",
-      html: `<h2>Your OTP is: ${otp}</h2>`,
-    });
-    res.status(201).json({ message: "Registered" });
-  } catch (err) {
-    console.log(err);
-    res.status(400).json({ message: "Error signing up user" });
-  }
-}
-export async function verifyOtp(req, res) {
-  try {
-    const { email, otp } = req.body;
-    const user = await User.findOne({ email });
-    if (!user) {
-      return res.status(404).json({ message: "User not foud" });
-    }
-    if (user.isVerified) {
-      return res.status(400).json({ message: "User already verified" });
-    }
-    if (user.otpExpires < Date.now()) {
-      return res.status(403).json({ message: "OTP expired" });
-    }
-    const match = user.otp === otp;
-    if (!match) {
-      return res.status(400).json({ message: "Invalid otp" });
-    }
-    user.isVerified = true;
-    user.otp = undefined;
-    user.otpExpires = undefined;
-    await user.save();
-    res.status(200).json({ message: "Email verified" });
-  } catch (err) {
-    console.log(err);
-    res.status(400).json({ message: "Error in verifying OTP!" });
-  }
-}
-export async function loginUser(req, res) {
-  try {
-    const { email, password } = req.body;
-    const user = await User.findOne({ email });
-    if (!user) {
-      return res.status(404).json({ message: "User not found" });
-    }
-    if (!user.isVerified) {
-      const otp = generateOtp();
-      user.otp = otp;
-      user.otpExpires = Date.now() + 10 * 60 * 1000;
-      await user.save();
-      await sendEmail({
-        to: user.email,
-        subject: "Email Verification OTP",
-        html: `<h2>Your OTP is: ${otp}</h2>`,
-      });
-      return res.status(200).json({
-        resumeVerification: true,
-      });
-    }
-    const match = await bcrypt.compare(password, user.password);
-    if (!match) {
-      return res.status(404).json({ message: "Invalid password" });
-    }
-
-    const token = jwt.sign(
-      {
-        id: user._id,
-        role: user.role,
-        email: user.email,
-        approvalStatus: user.approvalStatus,
-      },
-      process.env.JWT_SECRET,
-      { expiresIn: "1d" },
-    );
-
-    res.cookie("token", token, {
-      httpOnly: true,
-      maxAge: 24 * 60 * 60 * 1000,
-    });
-    const data = {
-      id: user._id,
-      name: user.name,
-      email: user.email,
-      role: user.role,
-      approvalStatus: user.approvalStatus,
-      createdAt: user.createdAt,
-    };
-    if (user.role === "seller") {
-      data.gstin = user.gstin;
-    }
-    if (user.role === "transporter") {
-      data.vehicleNum = user.vehicleNum;
-    }
-    res.status(200).json({
-      message: "Login Successful",
-      token: token,
-      user: data,
-    });
-  } catch (err) {
-    console.log(err);
-    res.status(400).json({ message: "error logging in" });
-  }
-}
-export async function getUser(req, res) {
-  try {
-    const { id } = req.body;
-    const user = User.findById(id);
-    if (!user) {
-      return res.status(404).json({ message: "User not found" });
-    }
-    res.status(200).json({ user });
-  } catch (err) {
-    console.log(err);
-    res.status(400).json({ message: "Error getting user" });
-  }
-}
-export async function forgotPassword(req, res) {
-  try {
-    const { email } = req.body;
-    const user = await User.findOne({ email });
-    if (!user) {
-      return res.status(404).json({ message: "User not found" });
-    }
-    if (!user.isVerified) {
-      return res.status(404).json({ message: "Verify your email first" });
-    }
-    const otp = generateOtp();
-    user.resetPassword = otp;
-    user.resetPasswordExpires = Date.now() + 10 * 60 * 1000;
-    await user.save();
-    await sendEmail({
-      to: user.email,
-      subject: "Email Verification OTP",
-      html: `<h2>Your OTP is: ${otp}</h2>`,
-    });
-    res.status(200).json({ message: "OTP sent for password reset" });
-  } catch (err) {
-    console.log(err);
-    res
-      .status(400)
-      .json({ message: "error sending otp for resetting password" });
-  }
-}
-export async function resetPassword(req, res) {
-  try {
-    const { email, otp, newPassword } = req.body;
-    const user = await User.findOne({ email });
-    if (!user) {
-      return res.status(404).json({ message: "User not found" });
-    }
-    if (user.resetPassword !== otp || user.resetPasswordExpires < Date.now()) {
-      return res.status(400).json({ message: "Invalid or Expired OTP" });
-    }
-    user.password = newPassword;
-    user.resetPassword = undefined;
-    user.resetPasswordExpires = undefined;
-    await user.save();
-    res.status(200).json({ message: "Password reset successfull" });
-  } catch (err) {
-    console.log(err);
-    res.status(400).json({ message: "error resetting password" });
-  }
-}
-export async function logoutUser(req, res) {
-  res.clearCookie("token", {
-    httpOnly: true,
+async function issueVerificationOtp(user) {
+  const otp = generateOtp();
+  user.otp = hashOtp(otp);
+  user.otpExpires = new Date(Date.now() + OTP_TTL);
+  await user.save();
+  await sendEmail({
+    to: user.email,
+    subject: "Your Bazaaro verification code",
+    html: otpEmail(otp, "verify"),
+    text: `Your Bazaaro verification code is ${otp}`,
   });
-  res.status(200).json({ message: "Logged out successfully" });
+}
+
+function setAuthCookie(res, user) {
+  const token = jwt.sign({ id: user._id, role: user.role }, env.jwtSecret, { expiresIn: "7d" });
+  res.cookie("token", token, { ...authCookieOptions, maxAge: AUTH_COOKIE_MAX_AGE });
+}
+
+export async function registerUser(req, res) {
+  const { name, email, password, role, gstin, vehicleNum } = req.body;
+
+  const existing = await User.findOne({ email });
+  if (existing?.isVerified) throw conflict("This email is already registered. Please log in.");
+
+  if (existing) {
+    // Unverified account: refresh details and resend the code
+    existing.name = name;
+    existing.password = password;
+    await issueVerificationOtp(existing);
+    return res.json({ message: "Verification code sent", resumeVerification: true });
+  }
+
+  if (gstin && role === "seller" && (await User.exists({ gstin })))
+    throw conflict("This GSTIN is already registered");
+  if (vehicleNum && role === "transporter" && (await User.exists({ vehicleNum })))
+    throw conflict("This vehicle number is already registered");
+
+  const user = new User({
+    name,
+    email,
+    password,
+    role,
+    gstin: role === "seller" ? gstin : undefined,
+    vehicleNum: role === "transporter" ? vehicleNum : undefined,
+    approvalStatus: role === "seller" || role === "transporter" ? "pending" : "approved",
+  });
+  await issueVerificationOtp(user);
+  res.status(201).json({ message: "Registered. Check your email for the code." });
+}
+
+export async function resendOtp(req, res) {
+  const user = await User.findOne({ email: req.body.email });
+  // Same response either way so emails can't be enumerated
+  if (user && !user.isVerified) await issueVerificationOtp(user);
+  res.json({ message: "If that account needs verification, a new code has been sent" });
+}
+
+export async function verifyOtp(req, res) {
+  const { email, otp } = req.body;
+  const user = await User.findOne({ email }).select("+otp +otpExpires");
+  if (!user) throw notFound("Account not found");
+  if (user.isVerified) throw badRequest("This email is already verified. Please log in.");
+  if (!user.otpExpires || user.otpExpires < Date.now())
+    throw badRequest("Code expired. Request a new one.");
+  if (!otpMatches(otp, user.otp)) throw badRequest("Incorrect code");
+
+  user.isVerified = true;
+  user.otp = undefined;
+  user.otpExpires = undefined;
+  await user.save();
+  res.json({ message: "Email verified" });
+}
+
+export async function loginUser(req, res) {
+  const { email, password } = req.body;
+  const user = await User.findOne({ email }).select("+password");
+  if (!user || !(await user.comparePassword(password))) {
+    throw unauthorized("Incorrect email or password");
+  }
+  if (!user.isVerified) {
+    await issueVerificationOtp(user);
+    return res.json({ resumeVerification: true, message: "Verify your email to continue" });
+  }
+  setAuthCookie(res, user);
+  res.json({ message: "Logged in", user: user.toPublic() });
+}
+
+export async function getMe(req, res) {
+  const user = await User.findById(req.user.id);
+  if (!user) throw notFound("User not found");
+  res.json({ user: user.toPublic() });
+}
+
+export async function updateProfile(req, res) {
+  const user = await User.findByIdAndUpdate(req.user.id, { name: req.body.name }, { new: true });
+  res.json({ message: "Profile updated", user: user.toPublic() });
+}
+
+export async function changePassword(req, res) {
+  const user = await User.findById(req.user.id).select("+password");
+  if (!(await user.comparePassword(req.body.currentPassword)))
+    throw badRequest("Current password is incorrect");
+  user.password = req.body.newPassword;
+  await user.save();
+  res.json({ message: "Password changed" });
+}
+
+export async function forgotPassword(req, res) {
+  const user = await User.findOne({ email: req.body.email });
+  if (user?.isVerified) {
+    const otp = generateOtp();
+    user.resetPassword = hashOtp(otp);
+    user.resetPasswordExpires = new Date(Date.now() + OTP_TTL);
+    await user.save();
+    await sendEmail({
+      to: user.email,
+      subject: "Reset your Bazaaro password",
+      html: otpEmail(otp, "reset"),
+      text: `Your Bazaaro password reset code is ${otp}`,
+    });
+  }
+  // Same response either way so emails can't be enumerated
+  res.json({ message: "If an account exists for that email, a reset code has been sent" });
+}
+
+export async function resetPassword(req, res) {
+  const { email, otp, newPassword } = req.body;
+  const user = await User.findOne({ email }).select("+resetPassword +resetPasswordExpires");
+  if (
+    !user ||
+    !user.resetPasswordExpires ||
+    user.resetPasswordExpires < Date.now() ||
+    !otpMatches(otp, user.resetPassword)
+  ) {
+    throw badRequest("Invalid or expired code");
+  }
+  user.password = newPassword;
+  user.resetPassword = undefined;
+  user.resetPasswordExpires = undefined;
+  await user.save();
+  res.json({ message: "Password reset. You can log in now." });
+}
+
+export function logoutUser(req, res) {
+  res.clearCookie("token", authCookieOptions);
+  res.json({ message: "Logged out" });
 }

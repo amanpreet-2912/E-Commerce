@@ -1,32 +1,29 @@
 import { Order } from "../models/orderSchema.js";
+import { badRequest, forbidden, notFound } from "../utils/AppError.js";
+
+// Transporters may only move an order forward along this path.
+const NEXT_STATUS = {
+  Assigned: "Out for Delivery",
+  "Out for Delivery": "Delivered",
+};
+
 export async function getOrders(req, res) {
-  try {
-    const transporterId = req.user.id;
-    const orders = await Order.find({ transporter: transporterId })
-      .populate("user", "name email").populate("orderItems.product")
-      .sort({ createdAt: -1 });
-    console.log(orders);
-    res.json({ orders: orders });
-  } catch (err) {
-    console.log(err);
-    res.status(500).json({ message: "Error fetching orders" });
-  }
+  const orders = await Order.find({ transporter: req.user.id })
+    .populate("user", "name email")
+    .populate("orderItems.product", "name images")
+    .sort({ createdAt: -1 });
+  res.json({ orders });
 }
+
 export async function updateStatus(req, res) {
-  try {
-    const { orderId, status } = req.body;
-    const order = await Order.findById(orderId);
-    if (!order) {
-      return res.status(404).json({ message: "Order not found" });
-    }
-    if (order.transporter.toString() !== req.user.id) {
-      return res.status(403).json({ message: "not allowed" });
-    }
-    order.status = status;
-    await order.save();
-    res.json({ message: "Status updated successfully" });
-  } catch (err) {
-    console.log(err);
-    res.status(500).json({ message: "Error updating status" });
+  const { orderId, status } = req.body;
+  const order = await Order.findById(orderId);
+  if (!order) throw notFound("Order not found");
+  if (order.transporter?.toString() !== req.user.id) throw forbidden();
+  if (NEXT_STATUS[order.status] !== status) {
+    throw badRequest(`Can't change an order from "${order.status}" to "${status}"`);
   }
+  order.setStatus(status);
+  await order.save();
+  res.json({ message: `Order marked as ${status}`, order });
 }

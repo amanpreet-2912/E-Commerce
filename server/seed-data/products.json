@@ -1,0 +1,972 @@
+[
+  {
+    "name": "Extendable Phone Monopod with Bluetooth Remote",
+    "description": "Lightweight aluminium monopod that extends to 100 cm. Comes with a Bluetooth shutter remote and fits phones up to 6.9\".",
+    "price": 699,
+    "mrp": 1299,
+    "stock": 77,
+    "category": "Electronics",
+    "subcategory": "Mobile accessories",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/mobile-accessories/monopod/1.webp",
+      "https://cdn.dummyjson.com/product-images/mobile-accessories/monopod/2.webp"
+    ]
+  },
+  {
+    "name": "Foldable Selfie Stick Tripod",
+    "description": "Two-in-one selfie stick and tripod with 360° rotating head. Folds down to pocket size for travel.",
+    "price": 549,
+    "mrp": 999,
+    "stock": 87,
+    "category": "Electronics",
+    "subcategory": "Mobile accessories",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/mobile-accessories/selfie-stick-monopod/1.webp"
+    ]
+  },
+  {
+    "name": "10\" LED Ring Light with Tripod Stand",
+    "description": "10-inch LED ring light on an adjustable tripod with a phone holder. 3 colour modes and 10 brightness levels for reels, video calls and makeup.",
+    "price": 899,
+    "mrp": 1599,
+    "stock": 24,
+    "category": "Electronics",
+    "subcategory": "Mobile accessories",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/mobile-accessories/selfie-lamp-with-iphone/1.webp"
+    ]
+  },
+  {
+    "name": "Countertop Jug Blender 500W",
+    "description": "1.5 L jug blender with stainless steel blades and variable speed control for smoothies, chutneys and shakes.",
+    "price": 2299,
+    "mrp": 3499,
+    "stock": 42,
+    "category": "Electronics",
+    "subcategory": "Home appliances",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/kitchen-accessories/boxed-blender/1.webp",
+      "https://cdn.dummyjson.com/product-images/kitchen-accessories/boxed-blender/2.webp",
+      "https://cdn.dummyjson.com/product-images/kitchen-accessories/boxed-blender/3.webp"
+    ]
+  },
+  {
+    "name": "Hand Blender 300W with Whisk",
+    "description": "Powerful 300W stick blender for soups, lassi and batters. Detachable shaft and whisk attachment.",
+    "price": 1299,
+    "mrp": 1999,
+    "stock": 70,
+    "category": "Electronics",
+    "subcategory": "Home appliances",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/kitchen-accessories/hand-blender/1.webp"
+    ]
+  },
+  {
+    "name": "Single Burner Induction Cooktop",
+    "description": "2000W induction cooktop with 8 preset Indian menus, touch controls and auto shut-off.",
+    "price": 2499,
+    "mrp": 3999,
+    "stock": 4,
+    "category": "Electronics",
+    "subcategory": "Home appliances",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/kitchen-accessories/electric-stove/1.webp",
+      "https://cdn.dummyjson.com/product-images/kitchen-accessories/electric-stove/2.webp",
+      "https://cdn.dummyjson.com/product-images/kitchen-accessories/electric-stove/3.webp"
+    ]
+  },
+  {
+    "name": "20L Solo Microwave Oven",
+    "description": "Compact 20-litre microwave for reheating, defrosting and cooking. 5 power levels and a 30-minute timer.",
+    "price": 5999,
+    "mrp": 8499,
+    "stock": 19,
+    "category": "Electronics",
+    "subcategory": "Home appliances",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/kitchen-accessories/microwave-oven/1.webp",
+      "https://cdn.dummyjson.com/product-images/kitchen-accessories/microwave-oven/2.webp",
+      "https://cdn.dummyjson.com/product-images/kitchen-accessories/microwave-oven/3.webp"
+    ]
+  },
+  {
+    "name": "Black Satin Evening Gown",
+    "description": "Floor-length satin gown with a flattering silhouette. Perfect for receptions, cocktail nights and parties.",
+    "price": 2499,
+    "mrp": 4999,
+    "stock": 132,
+    "category": "Fashion",
+    "subcategory": "Women",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/womens-dresses/black-women's-gown/1.webp",
+      "https://cdn.dummyjson.com/product-images/womens-dresses/black-women's-gown/2.webp",
+      "https://cdn.dummyjson.com/product-images/womens-dresses/black-women's-gown/3.webp"
+    ]
+  },
+  {
+    "name": "Corset Top with Black Midi Skirt Set",
+    "description": "Structured corset top paired with a flowy black midi skirt. A coordinated set for evenings out.",
+    "price": 1899,
+    "mrp": 3299,
+    "stock": 91,
+    "category": "Fashion",
+    "subcategory": "Women",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/womens-dresses/corset-with-black-skirt/1.webp",
+      "https://cdn.dummyjson.com/product-images/womens-dresses/corset-with-black-skirt/2.webp",
+      "https://cdn.dummyjson.com/product-images/womens-dresses/corset-with-black-skirt/3.webp"
+    ]
+  },
+  {
+    "name": "Pea-Green Flared Midi Dress",
+    "description": "Breezy flared midi dress in a fresh pea-green shade. Soft, breathable fabric for all-day comfort.",
+    "price": 1499,
+    "mrp": 2499,
+    "stock": 66,
+    "category": "Fashion",
+    "subcategory": "Women",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/womens-dresses/dress-pea/1.webp",
+      "https://cdn.dummyjson.com/product-images/womens-dresses/dress-pea/2.webp",
+      "https://cdn.dummyjson.com/product-images/womens-dresses/dress-pea/3.webp"
+    ]
+  },
+  {
+    "name": "Floral Summer Sundress",
+    "description": "Light cotton sundress with a cheerful floral print. Made for hot days and holidays.",
+    "price": 999,
+    "mrp": 1699,
+    "stock": 48,
+    "category": "Fashion",
+    "subcategory": "Women",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/tops/girl-summer-dress/1.webp",
+      "https://cdn.dummyjson.com/product-images/tops/girl-summer-dress/2.webp",
+      "https://cdn.dummyjson.com/product-images/tops/girl-summer-dress/3.webp"
+    ]
+  },
+  {
+    "name": "Grey Ribbed Bodycon Dress",
+    "description": "Stretchy ribbed bodycon dress in versatile grey. Dress it up with heels or down with sneakers.",
+    "price": 1199,
+    "mrp": 1999,
+    "stock": 118,
+    "category": "Fashion",
+    "subcategory": "Women",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/tops/gray-dress/1.webp",
+      "https://cdn.dummyjson.com/product-images/tops/gray-dress/2.webp",
+      "https://cdn.dummyjson.com/product-images/tops/gray-dress/3.webp"
+    ]
+  },
+  {
+    "name": "Tartan Check Pinafore Dress",
+    "description": "Classic tartan check pinafore with a fitted waist. Layer over a tee or a turtleneck.",
+    "price": 1299,
+    "mrp": 1999,
+    "stock": 101,
+    "category": "Fashion",
+    "subcategory": "Women",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/tops/tartan-dress/1.webp",
+      "https://cdn.dummyjson.com/product-images/tops/tartan-dress/2.webp",
+      "https://cdn.dummyjson.com/product-images/tops/tartan-dress/3.webp"
+    ]
+  },
+  {
+    "name": "Blue Cotton Frock for Girls",
+    "description": "Pretty blue cotton frock with a twirly skirt. Soft on skin and easy to wash.",
+    "price": 799,
+    "mrp": 1299,
+    "stock": 18,
+    "category": "Fashion",
+    "subcategory": "Kids",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/tops/blue-frock/1.webp",
+      "https://cdn.dummyjson.com/product-images/tops/blue-frock/2.webp",
+      "https://cdn.dummyjson.com/product-images/tops/blue-frock/3.webp"
+    ]
+  },
+  {
+    "name": "Printed Short Frock for Girls",
+    "description": "Playful printed frock for parties and play dates. Comfortable cotton blend.",
+    "price": 699,
+    "mrp": 1099,
+    "stock": 78,
+    "category": "Fashion",
+    "subcategory": "Kids",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/tops/short-frock/1.webp",
+      "https://cdn.dummyjson.com/product-images/tops/short-frock/2.webp",
+      "https://cdn.dummyjson.com/product-images/tops/short-frock/3.webp"
+    ]
+  },
+  {
+    "name": "Blue & Black Check Casual Shirt",
+    "description": "Regular-fit cotton shirt in a bold blue and black check. Roll up the sleeves for a relaxed look.",
+    "price": 899,
+    "mrp": 1499,
+    "stock": 41,
+    "category": "Fashion",
+    "subcategory": "Men",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/mens-shirts/blue-&-black-check-shirt/1.webp",
+      "https://cdn.dummyjson.com/product-images/mens-shirts/blue-&-black-check-shirt/2.webp",
+      "https://cdn.dummyjson.com/product-images/mens-shirts/blue-&-black-check-shirt/3.webp"
+    ]
+  },
+  {
+    "name": "Classic Plaid Flannel Shirt",
+    "description": "Soft brushed flannel shirt in a timeless plaid. Wear it buttoned or open over a tee.",
+    "price": 999,
+    "mrp": 1599,
+    "stock": 5,
+    "category": "Fashion",
+    "subcategory": "Men",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/mens-shirts/man-plaid-shirt/1.webp",
+      "https://cdn.dummyjson.com/product-images/mens-shirts/man-plaid-shirt/2.webp",
+      "https://cdn.dummyjson.com/product-images/mens-shirts/man-plaid-shirt/3.webp"
+    ]
+  },
+  {
+    "name": "Linen Blend Short-Sleeve Shirt",
+    "description": "Cool linen-blend half-sleeve shirt that keeps you comfortable through Indian summers.",
+    "price": 799,
+    "mrp": 1299,
+    "stock": 30,
+    "category": "Fashion",
+    "subcategory": "Men",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/mens-shirts/man-short-sleeve-shirt/1.webp",
+      "https://cdn.dummyjson.com/product-images/mens-shirts/man-short-sleeve-shirt/2.webp",
+      "https://cdn.dummyjson.com/product-images/mens-shirts/man-short-sleeve-shirt/3.webp"
+    ]
+  },
+  {
+    "name": "Slim-Fit Check Shirt",
+    "description": "Sharp slim-fit check shirt that works for office days and weekend plans.",
+    "price": 849,
+    "mrp": 1399,
+    "stock": 87,
+    "category": "Fashion",
+    "subcategory": "Men",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/mens-shirts/men-check-shirt/1.webp",
+      "https://cdn.dummyjson.com/product-images/mens-shirts/men-check-shirt/2.webp",
+      "https://cdn.dummyjson.com/product-images/mens-shirts/men-check-shirt/3.webp"
+    ]
+  },
+  {
+    "name": "Cushioned Black & Brown Slippers",
+    "description": "Soft cushioned slippers with an anti-skid sole for everyday comfort at home.",
+    "price": 399,
+    "mrp": 699,
+    "stock": 77,
+    "category": "Fashion",
+    "subcategory": "Footwear",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/womens-shoes/black-&-brown-slipper/1.webp",
+      "https://cdn.dummyjson.com/product-images/womens-shoes/black-&-brown-slipper/2.webp",
+      "https://cdn.dummyjson.com/product-images/womens-shoes/black-&-brown-slipper/3.webp"
+    ]
+  },
+  {
+    "name": "Golden Party Heels",
+    "description": "Shimmering golden heels to complete your festive and party outfits.",
+    "price": 1599,
+    "mrp": 2499,
+    "stock": 33,
+    "category": "Fashion",
+    "subcategory": "Footwear",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/womens-shoes/golden-shoes-woman/1.webp",
+      "https://cdn.dummyjson.com/product-images/womens-shoes/golden-shoes-woman/2.webp",
+      "https://cdn.dummyjson.com/product-images/womens-shoes/golden-shoes-woman/3.webp"
+    ]
+  },
+  {
+    "name": "Red Pointed-Toe Pumps",
+    "description": "Statement red pumps with a comfortable block heel and padded insole.",
+    "price": 1399,
+    "mrp": 2299,
+    "stock": 15,
+    "category": "Fashion",
+    "subcategory": "Footwear",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/womens-shoes/red-shoes/1.webp",
+      "https://cdn.dummyjson.com/product-images/womens-shoes/red-shoes/2.webp",
+      "https://cdn.dummyjson.com/product-images/womens-shoes/red-shoes/3.webp"
+    ]
+  },
+  {
+    "name": "Classic Black Wayfarer Sunglasses",
+    "description": "UV400-protected wayfarer sunglasses with a lightweight black frame.",
+    "price": 599,
+    "mrp": 1199,
+    "stock": 141,
+    "category": "Fashion",
+    "subcategory": "Accessories",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/sunglasses/black-sun-glasses/1.webp",
+      "https://cdn.dummyjson.com/product-images/sunglasses/black-sun-glasses/2.webp",
+      "https://cdn.dummyjson.com/product-images/sunglasses/black-sun-glasses/3.webp"
+    ]
+  },
+  {
+    "name": "Green Tint Aviator Sunglasses",
+    "description": "Retro aviators with green-tinted UV400 lenses and a sleek black frame.",
+    "price": 649,
+    "mrp": 1299,
+    "stock": 145,
+    "category": "Fashion",
+    "subcategory": "Accessories",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/sunglasses/green-and-black-glasses/1.webp",
+      "https://cdn.dummyjson.com/product-images/sunglasses/green-and-black-glasses/2.webp",
+      "https://cdn.dummyjson.com/product-images/sunglasses/green-and-black-glasses/3.webp"
+    ]
+  },
+  {
+    "name": "Brown Leather Strap Analog Watch",
+    "description": "Minimal analog watch with a genuine leather strap and water-resistant case.",
+    "price": 1499,
+    "mrp": 2999,
+    "stock": 25,
+    "category": "Fashion",
+    "subcategory": "Accessories",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/mens-watches/brown-leather-belt-watch/1.webp",
+      "https://cdn.dummyjson.com/product-images/mens-watches/brown-leather-belt-watch/2.webp",
+      "https://cdn.dummyjson.com/product-images/mens-watches/brown-leather-belt-watch/3.webp"
+    ]
+  },
+  {
+    "name": "Gold-Tone Bracelet Watch for Women",
+    "description": "Elegant gold-tone bracelet watch that doubles as jewellery.",
+    "price": 1799,
+    "mrp": 3499,
+    "stock": 71,
+    "category": "Fashion",
+    "subcategory": "Accessories",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/womens-watches/watch-gold-for-women/1.webp",
+      "https://cdn.dummyjson.com/product-images/womens-watches/watch-gold-for-women/2.webp",
+      "https://cdn.dummyjson.com/product-images/womens-watches/watch-gold-for-women/3.webp"
+    ]
+  },
+  {
+    "name": "Minimal Rose-Gold Wrist Watch",
+    "description": "Clean rose-gold dial with a slim mesh strap. Everyday elegance.",
+    "price": 1299,
+    "mrp": 2499,
+    "stock": 143,
+    "category": "Fashion",
+    "subcategory": "Accessories",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/womens-watches/women's-wrist-watch/1.webp",
+      "https://cdn.dummyjson.com/product-images/womens-watches/women's-wrist-watch/2.webp",
+      "https://cdn.dummyjson.com/product-images/womens-watches/women's-wrist-watch/3.webp"
+    ]
+  },
+  {
+    "name": "Blue Structured Handbag",
+    "description": "Spacious structured handbag with multiple compartments and a detachable strap.",
+    "price": 1699,
+    "mrp": 2999,
+    "stock": 3,
+    "category": "Fashion",
+    "subcategory": "Accessories",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/womens-bags/blue-women's-handbag/1.webp",
+      "https://cdn.dummyjson.com/product-images/womens-bags/blue-women's-handbag/2.webp",
+      "https://cdn.dummyjson.com/product-images/womens-bags/blue-women's-handbag/3.webp"
+    ]
+  },
+  {
+    "name": "White Faux-Leather Mini Backpack",
+    "description": "Compact faux-leather backpack, just right for college and weekend outings.",
+    "price": 1299,
+    "mrp": 2199,
+    "stock": 67,
+    "category": "Fashion",
+    "subcategory": "Accessories",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/womens-bags/white-faux-leather-backpack/1.webp",
+      "https://cdn.dummyjson.com/product-images/womens-bags/white-faux-leather-backpack/2.webp",
+      "https://cdn.dummyjson.com/product-images/womens-bags/white-faux-leather-backpack/3.webp"
+    ]
+  },
+  {
+    "name": "Black Quilted Shoulder Bag",
+    "description": "Quilted shoulder bag with a chain strap. Fits your phone, wallet and essentials.",
+    "price": 1899,
+    "mrp": 3299,
+    "stock": 86,
+    "category": "Fashion",
+    "subcategory": "Accessories",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/womens-bags/women-handbag-black/1.webp",
+      "https://cdn.dummyjson.com/product-images/womens-bags/women-handbag-black/2.webp",
+      "https://cdn.dummyjson.com/product-images/womens-bags/women-handbag-black/3.webp"
+    ]
+  },
+  {
+    "name": "Green Crystal Drop Earrings",
+    "description": "Sparkling green crystal drops that add colour to festive looks.",
+    "price": 499,
+    "mrp": 899,
+    "stock": 103,
+    "category": "Fashion",
+    "subcategory": "Accessories",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/womens-jewellery/green-crystal-earring/1.webp",
+      "https://cdn.dummyjson.com/product-images/womens-jewellery/green-crystal-earring/2.webp",
+      "https://cdn.dummyjson.com/product-images/womens-jewellery/green-crystal-earring/3.webp"
+    ]
+  },
+  {
+    "name": "Tropical Statement Earrings",
+    "description": "Fun, lightweight statement earrings inspired by tropical leaves.",
+    "price": 349,
+    "mrp": 599,
+    "stock": 47,
+    "category": "Fashion",
+    "subcategory": "Accessories",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/womens-jewellery/tropical-earring/1.webp",
+      "https://cdn.dummyjson.com/product-images/womens-jewellery/tropical-earring/2.webp",
+      "https://cdn.dummyjson.com/product-images/womens-jewellery/tropical-earring/3.webp"
+    ]
+  },
+  {
+    "name": "Hanging Decorative Swing",
+    "description": "Charming hanging swing decor piece for balconies, gardens and kids' rooms.",
+    "price": 899,
+    "mrp": 1499,
+    "stock": 32,
+    "category": "Home & Living",
+    "subcategory": "Decor",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/home-decoration/decoration-swing/1.webp",
+      "https://cdn.dummyjson.com/product-images/home-decoration/decoration-swing/2.webp",
+      "https://cdn.dummyjson.com/product-images/home-decoration/decoration-swing/3.webp"
+    ]
+  },
+  {
+    "name": "Family Tree Photo Frame",
+    "description": "Display your favourite family photos on this beautiful family-tree wall frame.",
+    "price": 1199,
+    "mrp": 1799,
+    "stock": 147,
+    "category": "Home & Living",
+    "subcategory": "Decor",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/home-decoration/family-tree-photo-frame/1.webp"
+    ]
+  },
+  {
+    "name": "Artificial Potted Plant Showpiece",
+    "description": "Lifelike artificial plant in a decorative pot. All greenery, zero watering.",
+    "price": 649,
+    "mrp": 999,
+    "stock": 71,
+    "category": "Home & Living",
+    "subcategory": "Decor",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/home-decoration/house-showpiece-plant/1.webp",
+      "https://cdn.dummyjson.com/product-images/home-decoration/house-showpiece-plant/2.webp",
+      "https://cdn.dummyjson.com/product-images/home-decoration/house-showpiece-plant/3.webp"
+    ]
+  },
+  {
+    "name": "Ceramic Plant Pot",
+    "description": "Glazed ceramic pot with a drainage hole, ideal for indoor plants and succulents.",
+    "price": 449,
+    "mrp": 799,
+    "stock": 41,
+    "category": "Home & Living",
+    "subcategory": "Decor",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/home-decoration/plant-pot/1.webp",
+      "https://cdn.dummyjson.com/product-images/home-decoration/plant-pot/2.webp",
+      "https://cdn.dummyjson.com/product-images/home-decoration/plant-pot/3.webp"
+    ]
+  },
+  {
+    "name": "Fabric Shade Table Lamp",
+    "description": "Warm, cosy bedside lamp with a fabric shade and a sturdy base.",
+    "price": 1499,
+    "mrp": 2499,
+    "stock": 85,
+    "category": "Home & Living",
+    "subcategory": "Decor",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/home-decoration/table-lamp/1.webp"
+    ]
+  },
+  {
+    "name": "Cherry Wood Bedside Table",
+    "description": "Solid bedside table in a rich cherry finish with a drawer and an open shelf.",
+    "price": 4999,
+    "mrp": 7999,
+    "stock": 54,
+    "category": "Home & Living",
+    "subcategory": "Furniture",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/furniture/bedside-table-african-cherry/1.webp",
+      "https://cdn.dummyjson.com/product-images/furniture/bedside-table-african-cherry/2.webp",
+      "https://cdn.dummyjson.com/product-images/furniture/bedside-table-african-cherry/3.webp"
+    ]
+  },
+  {
+    "name": "Wooden Vanity Unit with Mirror",
+    "description": "Complete bathroom vanity with a wooden cabinet, basin and matching mirror.",
+    "price": 12999,
+    "mrp": 18999,
+    "stock": 3,
+    "category": "Home & Living",
+    "subcategory": "Furniture",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/furniture/wooden-bathroom-sink-with-mirror/1.webp",
+      "https://cdn.dummyjson.com/product-images/furniture/wooden-bathroom-sink-with-mirror/2.webp",
+      "https://cdn.dummyjson.com/product-images/furniture/wooden-bathroom-sink-with-mirror/3.webp"
+    ]
+  },
+  {
+    "name": "Carbon Steel Kadai Wok (28 cm)",
+    "description": "Pre-seasoned carbon steel wok for stir-fries, sabzis and deep frying.",
+    "price": 899,
+    "mrp": 1499,
+    "stock": 117,
+    "category": "Home & Living",
+    "subcategory": "Kitchen",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/kitchen-accessories/carbon-steel-wok/1.webp"
+    ]
+  },
+  {
+    "name": "Bamboo Chopping Board",
+    "description": "Durable, knife-friendly bamboo board for chopping veggies and fruits.",
+    "price": 399,
+    "mrp": 699,
+    "stock": 57,
+    "category": "Home & Living",
+    "subcategory": "Kitchen",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/kitchen-accessories/chopping-board/1.webp"
+    ]
+  },
+  {
+    "name": "Stainless Steel Pot with Glass Lid",
+    "description": "Heavy-bottom steel pot with a see-through glass lid. Works on gas and induction.",
+    "price": 1299,
+    "mrp": 1999,
+    "stock": 57,
+    "category": "Home & Living",
+    "subcategory": "Kitchen",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/kitchen-accessories/silver-pot-with-glass-cap/1.webp"
+    ]
+  },
+  {
+    "name": "Revolving Spice Rack",
+    "description": "Keep your masalas organised and within reach with this rotating spice rack.",
+    "price": 799,
+    "mrp": 1299,
+    "stock": 19,
+    "category": "Home & Living",
+    "subcategory": "Kitchen",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/kitchen-accessories/spice-rack/1.webp"
+    ]
+  },
+  {
+    "name": "Insulated Steel Lunch Box",
+    "description": "Leak-proof, insulated lunch box that keeps food warm for hours.",
+    "price": 549,
+    "mrp": 899,
+    "stock": 139,
+    "category": "Home & Living",
+    "subcategory": "Kitchen",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/kitchen-accessories/lunch-box/1.webp"
+    ]
+  },
+  {
+    "name": "Non-stick Frying Pan (24 cm)",
+    "description": "Non-stick pan for dosas, omelettes and quick sautés. Easy to clean.",
+    "price": 749,
+    "mrp": 1199,
+    "stock": 41,
+    "category": "Home & Living",
+    "subcategory": "Kitchen",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/kitchen-accessories/pan/1.webp"
+    ]
+  },
+  {
+    "name": "Wooden Mug Tree Stand",
+    "description": "Space-saving stand that holds up to 6 mugs on your counter.",
+    "price": 499,
+    "mrp": 799,
+    "stock": 133,
+    "category": "Home & Living",
+    "subcategory": "Kitchen",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/kitchen-accessories/mug-tree-stand/1.webp",
+      "https://cdn.dummyjson.com/product-images/kitchen-accessories/mug-tree-stand/2.webp"
+    ]
+  },
+  {
+    "name": "Wooden Belan (Rolling Pin)",
+    "description": "Smooth, well-balanced wooden belan for perfectly round rotis.",
+    "price": 199,
+    "mrp": 299,
+    "stock": 74,
+    "category": "Home & Living",
+    "subcategory": "Kitchen",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/kitchen-accessories/wooden-rolling-pin/1.webp"
+    ]
+  },
+  {
+    "name": "Fresh Shimla Apples (1 kg)",
+    "description": "Crisp, juicy apples sourced from Himachal orchards.",
+    "price": 189,
+    "mrp": 220,
+    "stock": 41,
+    "category": "Grocery",
+    "subcategory": "Fruits & vegetables",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/groceries/apple/1.webp"
+    ]
+  },
+  {
+    "name": "Fresh Strawberries (200 g)",
+    "description": "Sweet, ripe strawberries. Great for desserts, shakes and snacking.",
+    "price": 129,
+    "mrp": 160,
+    "stock": 93,
+    "category": "Grocery",
+    "subcategory": "Fruits & vegetables",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/groceries/strawberry/1.webp"
+    ]
+  },
+  {
+    "name": "Green Kiwi (3 pcs)",
+    "description": "Tangy kiwis packed with vitamin C.",
+    "price": 99,
+    "mrp": 120,
+    "stock": 4,
+    "category": "Grocery",
+    "subcategory": "Fruits & vegetables",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/groceries/kiwi/1.webp"
+    ]
+  },
+  {
+    "name": "Potatoes (1 kg)",
+    "description": "Farm-fresh potatoes for every sabzi and snack.",
+    "price": 39,
+    "mrp": 45,
+    "stock": 115,
+    "category": "Grocery",
+    "subcategory": "Fruits & vegetables",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/groceries/potatoes/1.webp"
+    ]
+  },
+  {
+    "name": "Red Onions (1 kg)",
+    "description": "Fresh red onions, a kitchen essential.",
+    "price": 49,
+    "mrp": 60,
+    "stock": 100,
+    "category": "Grocery",
+    "subcategory": "Fruits & vegetables",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/groceries/red-onions/1.webp"
+    ]
+  },
+  {
+    "name": "Green Capsicum (500 g)",
+    "description": "Crunchy green capsicum for stir-fries, pizzas and salads.",
+    "price": 45,
+    "mrp": 55,
+    "stock": 27,
+    "category": "Grocery",
+    "subcategory": "Fruits & vegetables",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/groceries/green-bell-pepper/1.webp"
+    ]
+  },
+  {
+    "name": "Lemons (250 g)",
+    "description": "Juicy lemons for nimbu pani, chutneys and garnishing.",
+    "price": 35,
+    "mrp": 40,
+    "stock": 39,
+    "category": "Grocery",
+    "subcategory": "Fruits & vegetables",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/groceries/lemon/1.webp"
+    ]
+  },
+  {
+    "name": "Cucumber (500 g)",
+    "description": "Cool, fresh cucumbers for salads and raita.",
+    "price": 29,
+    "mrp": 35,
+    "stock": 71,
+    "category": "Grocery",
+    "subcategory": "Fruits & vegetables",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/groceries/cucumber/1.webp"
+    ]
+  },
+  {
+    "name": "Premium Basmati Rice (5 kg)",
+    "description": "Long-grain aged basmati rice for fragrant biryanis and pulao.",
+    "price": 649,
+    "mrp": 799,
+    "stock": 20,
+    "category": "Grocery",
+    "subcategory": "Staples",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/groceries/rice/1.webp"
+    ]
+  },
+  {
+    "name": "Cold-Pressed Groundnut Oil (1 L)",
+    "description": "Traditionally cold-pressed groundnut oil with a rich, natural flavour.",
+    "price": 249,
+    "mrp": 299,
+    "stock": 14,
+    "category": "Grocery",
+    "subcategory": "Staples",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/groceries/cooking-oil/1.webp"
+    ]
+  },
+  {
+    "name": "Raw Forest Honey (500 g)",
+    "description": "Pure, unprocessed honey collected from forest farms.",
+    "price": 299,
+    "mrp": 399,
+    "stock": 66,
+    "category": "Grocery",
+    "subcategory": "Staples",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/groceries/honey-jar/1.webp"
+    ]
+  },
+  {
+    "name": "Farm Fresh Eggs (12 pcs)",
+    "description": "Fresh eggs from free-range farms.",
+    "price": 99,
+    "mrp": 110,
+    "stock": 104,
+    "category": "Grocery",
+    "subcategory": "Staples",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/groceries/eggs/1.webp"
+    ]
+  },
+  {
+    "name": "Mixed Fruit Juice (1 L)",
+    "description": "Refreshing mixed fruit juice with no added preservatives.",
+    "price": 119,
+    "mrp": 140,
+    "stock": 99,
+    "category": "Grocery",
+    "subcategory": "Beverages",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/groceries/juice/1.webp"
+    ]
+  },
+  {
+    "name": "Toned Milk (1 L)",
+    "description": "Fresh pasteurised toned milk.",
+    "price": 56,
+    "mrp": null,
+    "stock": 5,
+    "category": "Grocery",
+    "subcategory": "Beverages",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/groceries/milk/1.webp"
+    ]
+  },
+  {
+    "name": "English Willow Cricket Bat",
+    "description": "Grade-2 English willow bat with a thick edge and a cushioned grip. Full size.",
+    "price": 2499,
+    "mrp": 3999,
+    "stock": 54,
+    "category": "Sports & Fitness",
+    "subcategory": "Cricket",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/sports-accessories/cricket-bat/1.webp"
+    ]
+  },
+  {
+    "name": "Leather Cricket Ball (Red)",
+    "description": "Hand-stitched 4-piece leather ball for match and practice play.",
+    "price": 399,
+    "mrp": 599,
+    "stock": 70,
+    "category": "Sports & Fitness",
+    "subcategory": "Cricket",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/sports-accessories/cricket-ball/1.webp"
+    ]
+  },
+  {
+    "name": "Cricket Helmet with Steel Grille",
+    "description": "Lightweight helmet with an adjustable steel grille and padded lining.",
+    "price": 1799,
+    "mrp": 2799,
+    "stock": 78,
+    "category": "Sports & Fitness",
+    "subcategory": "Cricket",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/sports-accessories/cricket-helmet/1.webp",
+      "https://cdn.dummyjson.com/product-images/sports-accessories/cricket-helmet/2.webp",
+      "https://cdn.dummyjson.com/product-images/sports-accessories/cricket-helmet/3.webp"
+    ]
+  },
+  {
+    "name": "Cricket Stumps Set with Bails",
+    "description": "Set of 3 stumps with bails and a stand, perfect for gully and turf cricket.",
+    "price": 899,
+    "mrp": 1399,
+    "stock": 70,
+    "category": "Sports & Fitness",
+    "subcategory": "Cricket",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/sports-accessories/cricket-wicket/1.webp"
+    ]
+  },
+  {
+    "name": "Size 5 Training Football",
+    "description": "Durable machine-stitched football for training and casual matches.",
+    "price": 699,
+    "mrp": 1099,
+    "stock": 127,
+    "category": "Sports & Fitness",
+    "subcategory": "Outdoor sports",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/sports-accessories/football/1.webp"
+    ]
+  },
+  {
+    "name": "Size 7 Rubber Basketball",
+    "description": "Grippy rubber basketball for indoor and outdoor courts.",
+    "price": 749,
+    "mrp": 1199,
+    "stock": 72,
+    "category": "Sports & Fitness",
+    "subcategory": "Outdoor sports",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/sports-accessories/basketball/1.webp"
+    ]
+  },
+  {
+    "name": "Soft-Touch Volleyball",
+    "description": "Soft-touch volleyball for beach and court play.",
+    "price": 599,
+    "mrp": 899,
+    "stock": 70,
+    "category": "Sports & Fitness",
+    "subcategory": "Outdoor sports",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/sports-accessories/volleyball/1.webp"
+    ]
+  },
+  {
+    "name": "Graphite Tennis Racket",
+    "description": "Lightweight graphite racket with a large sweet spot. Comes strung.",
+    "price": 2299,
+    "mrp": 3499,
+    "stock": 45,
+    "category": "Sports & Fitness",
+    "subcategory": "Racket sports",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/sports-accessories/tennis-racket/1.webp"
+    ]
+  },
+  {
+    "name": "Tennis Balls (Pack of 3)",
+    "description": "Pressurised all-court tennis balls.",
+    "price": 299,
+    "mrp": 399,
+    "stock": 41,
+    "category": "Sports & Fitness",
+    "subcategory": "Racket sports",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/sports-accessories/tennis-ball/1.webp"
+    ]
+  },
+  {
+    "name": "Feather Shuttlecocks (Pack of 6)",
+    "description": "Tournament-grade feather shuttles with consistent flight.",
+    "price": 449,
+    "mrp": 599,
+    "stock": 113,
+    "category": "Sports & Fitness",
+    "subcategory": "Racket sports",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/sports-accessories/feather-shuttlecock/1.webp"
+    ]
+  },
+  {
+    "name": "Eyeshadow Palette with Mirror",
+    "description": "Highly pigmented shimmer and matte shades in a travel-friendly palette.",
+    "price": 699,
+    "mrp": 1199,
+    "stock": 3,
+    "category": "Beauty",
+    "subcategory": "Makeup",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/beauty/eyeshadow-palette-with-mirror/1.webp"
+    ]
+  },
+  {
+    "name": "Pressed Compact Powder with Mirror",
+    "description": "Lightweight pressed compact that sets makeup and controls shine. Built-in mirror for touch-ups on the go.",
+    "price": 449,
+    "mrp": 699,
+    "stock": 46,
+    "category": "Beauty",
+    "subcategory": "Makeup",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/beauty/powder-canister/1.webp"
+    ]
+  },
+  {
+    "name": "Matte Red Lipstick",
+    "description": "Long-lasting, transfer-resistant matte lipstick in a classic red.",
+    "price": 349,
+    "mrp": 599,
+    "stock": 116,
+    "category": "Beauty",
+    "subcategory": "Makeup",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/beauty/red-lipstick/1.webp"
+    ]
+  },
+  {
+    "name": "Glossy Red Nail Polish",
+    "description": "Chip-resistant, high-shine nail colour that dries in minutes.",
+    "price": 149,
+    "mrp": 249,
+    "stock": 129,
+    "category": "Beauty",
+    "subcategory": "Makeup",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/beauty/red-nail-polish/1.webp"
+    ]
+  }
+]

@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { handlePayment } from "../controllers/razorpay.js";
-const router = Router();
-router.post("/test", handlePayment);
+import { checkToken } from "../middlewares/checkToken.js";
 
+const router = Router();
+router.post("/test", checkToken, handlePayment);
 export default router;

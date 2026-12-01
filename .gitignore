@@ -14,3 +14,5 @@ build/
 
 
 *.log
+# User-uploaded images (use Cloudinary in production)
+server/uploads/
